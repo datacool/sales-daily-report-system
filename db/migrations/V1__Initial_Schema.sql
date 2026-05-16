@@ -74,7 +74,7 @@ CREATE TABLE `visit_record` (
   `customer_id`   INT          NOT NULL,
   `seq_no`        INT          NOT NULL DEFAULT 1,
   `visit_purpose` ENUM('신규영업', '팔로업', '기타') NOT NULL,
-  `visit_content` TEXT         NOT NULL,
+  `visit_content` VARCHAR(1000) NOT NULL,
   `created_at`    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`visit_id`),
   CONSTRAINT `fk_visit_report`
@@ -90,10 +90,10 @@ CREATE TABLE `visit_record` (
 -- status: OPEN / IN_PROGRESS / CLOSED
 -- ------------------------------------------------------------
 CREATE TABLE `problem` (
-  `problem_id` INT      NOT NULL AUTO_INCREMENT,
-  `report_id`  INT      NOT NULL,
-  `seq_no`     INT      NOT NULL DEFAULT 1,
-  `content`    TEXT     NOT NULL,
+  `problem_id` INT          NOT NULL AUTO_INCREMENT,
+  `report_id`  INT          NOT NULL,
+  `seq_no`     INT          NOT NULL DEFAULT 1,
+  `content`    VARCHAR(1000) NOT NULL,
   `status`     ENUM('OPEN', 'IN_PROGRESS', 'CLOSED') NOT NULL DEFAULT 'OPEN',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`problem_id`),
@@ -107,10 +107,10 @@ CREATE TABLE `problem` (
 -- priority: HIGH / MEDIUM / LOW
 -- ------------------------------------------------------------
 CREATE TABLE `plan` (
-  `plan_id`    INT      NOT NULL AUTO_INCREMENT,
-  `report_id`  INT      NOT NULL,
-  `seq_no`     INT      NOT NULL DEFAULT 1,
-  `content`    TEXT     NOT NULL,
+  `plan_id`    INT          NOT NULL AUTO_INCREMENT,
+  `report_id`  INT          NOT NULL,
+  `seq_no`     INT          NOT NULL DEFAULT 1,
+  `content`    VARCHAR(1000) NOT NULL,
   `priority`   ENUM('HIGH', 'MEDIUM', 'LOW') NOT NULL DEFAULT 'MEDIUM',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`plan_id`),
@@ -128,8 +128,8 @@ CREATE TABLE `comment` (
   `comment_id` INT      NOT NULL AUTO_INCREMENT,
   `problem_id` INT          NULL,
   `plan_id`    INT          NULL,
-  `user_id`    INT      NOT NULL,
-  `content`    TEXT     NOT NULL,
+  `user_id`    INT         NOT NULL,
+  `content`    VARCHAR(500) NOT NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`comment_id`),
