@@ -4,6 +4,7 @@ require('dotenv').config();
 
 const express = require('express');
 const authRouter = require('./routes/auth');
+const reportsRouter = require('./routes/reports');
 
 const app = express();
 
@@ -11,6 +12,7 @@ app.use(express.json());
 
 // API 라우터
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/reports', reportsRouter);
 
 // 404 핸들러
 app.use((req, res) => {
